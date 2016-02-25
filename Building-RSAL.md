@@ -3,6 +3,8 @@
 ## Common Characteristics
 
 _All_ configurations of RSAL:
+* require compilers that comply with the C++11 specifications
+* require the Boost core and Boost.ASIO libraries
 * include Unicode support
 * are multi-threaded
 
