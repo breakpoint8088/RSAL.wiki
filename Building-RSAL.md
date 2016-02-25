@@ -1,3 +1,5 @@
+# Issues Common to All Platforms
+
 ## Custom Build Tools
 
 ### deviceberg
@@ -12,3 +14,14 @@ For the moment, the compromise is a custom pre-build step for RSAL that runs a s
 
 In the meantime, the output file consists of a C++ function, **RSALRegisterDevicebergTmp()**, that simply checks the address of all of the global proxy objects and throws an exception of any of these addresses is NULL.  That should never occur, but what this function "does" isn't really what it is "for"-- the function has to do some meaningful work to ensure that the symbol references to the static driver proxy objects do not get optimized out.  Provided that works, the references will make it into the linker, at which point both the proxy objects and the driver functions will be added to the application.  As a result of that, the proxy objects will exist in the application, their constructors will run prior to **main/WinMain/etc.**, and the drivers will be enumerable by the application.
 
+# Building on Windows
+
+## Available Configurations
+
+## Usage of the C Run-Time Libraries is Dynamic for ALL Configurations
+
+At this time, ALL build configurations of RSAL use the dynamic versions of the C Run-Time Libraries ("CRT").  This includes the "static" builds-- RSAL will be statically linked to your application, but you must still use the dynamic version of the CRT.  This may change in future versions; hopefully we can offer a FULLY static build that allows for applications that have NO DLL dependencies.
+
+# Building on Linux
+
+Linux builds are based on using autoconf, automake, and related tools.  At this time, these configuration files are still be created.
