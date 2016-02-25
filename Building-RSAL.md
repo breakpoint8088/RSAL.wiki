@@ -12,7 +12,7 @@ As a result, RSAL _always_ needs to be linked with supporting libraries that lik
 
 ### deviceberg
 
-Please be aware that RSAL uses a custom build tool known as [deviceberg], which runs as the first step in a full build, to solve a self-registration issue that simplifies writing and maintaining driver code.  If you are going to be creating your own device drivers, simulators, or emulators, you should read the overview of its purpose and function.
+Please be aware that RSAL uses a custom build tool known as [deviceberg](deviceberg), which runs as the first step in a full build, to solve a self-registration issue that simplifies writing and maintaining driver code.  If you are going to be creating your own device drivers, simulators, or emulators, you should read the overview of its purpose and function.
 
 # Building on Windows
 
